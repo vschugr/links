@@ -1,0 +1,51 @@
+---
+import "../styles/global.css";
+import { libraryCopy } from "../data/library-copy";
+
+interface Props {
+  title: string;
+  description: string;
+  lang?: "en" | "ru";
+}
+
+const { title, description, lang = "en" } = Astro.props;
+const base = import.meta.env.BASE_URL;
+const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site) : undefined;
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f8f8f6" />
+    <meta name="description" content={description} />
+    <title>{title} · Dynamo Field Archive</title>
+    {canonical && <link rel="canonical" href={canonical} />}
+    <link rel="icon" href={`${base}media/library/Scryptonites3.jpg`} type="image/jpeg" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <div class="site-frame">
+      <header class="site-header">
+        <a class="brand" href={base} aria-label="Dynamo Field Archive home">
+          <img src={`${base}media/library/Scryptonites3.jpg`} alt="" width="40" height="40" />
+          <span class="brand-copy">
+            <span class="brand-name">Dynamo</span>
+            <span class="brand-note">Field archive</span>
+          </span>
+        </a>
+        <nav class="site-nav" aria-label="Main navigation">
+          <a href={`${base}#catalog`}>Work</a>
+          <a href={libraryCopy.sourceUrl} target="_blank" rel="noreferrer">Original Notion</a>
+        </nav>
+      </header>
+      <slot />
+      <footer class="site-footer">
+        <a href={base} class="footer-brand">Dynamo Field Archive</a>
+        <span>Collected by Vsevolod Chugreev</span>
+        <a href={libraryCopy.sourceUrl} target="_blank" rel="noreferrer">Original Notion library</a>
+      </footer>
+    </div>
+  </body>
+</html>
