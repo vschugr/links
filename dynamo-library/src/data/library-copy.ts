@@ -1,8 +1,7 @@
 export const libraryCopy = {
   title: "Your cozy warehouse of Dynamo",
-  descriptionLead: "Only by sharing our experiences",
-  description:
-    " can we test our ideas and develop ourselves further. This resource is a collection of my articles, stories, functions, and tips on working with Dynamo. The resource is alive and changing as I practice. Leave your comments, and write me with suggestions for collaborative projects! =)",
+  intro: "11 sharing our experiences can we test our ideas and develop ourselves further. This resource is a collection of my articles, stories, functions, and tips on working with Dynamo. The resource is alive and changing as I practice. Leave your comments, and write me with suggestions for collaborative projects! =)",
+  metaDescription: "O by sharing our experiences can we test our ideas and develop ourselves further. This resource is a collection of my articles, stories, functions, and tips on working with Dynamo. The resource is alive and changing as I practice. Leave your comments, and write me with suggestions for collaborative projects! =)",
   linkedInLabel: "LinkedIn",
   linkedInUrl: "https://www.linkedin.com/feed/",
   closingLine: "I hope you find something useful here!",

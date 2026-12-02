@@ -36,10 +36,9 @@ const entries = [
 ];
 const tags = [...new Set(entries.flatMap((entry) => entry.tags))].sort((a, b) => a.localeCompare(b));
 const categories = [...new Set(entries.map((entry) => entry.category).filter(Boolean))].sort((a, b) => a.localeCompare(b));
-const intro = `${libraryCopy.descriptionLead}${libraryCopy.description}`;
 ---
 
-<SiteLayout title={libraryCopy.title} description={intro} lang="en">
+<SiteLayout title={libraryCopy.title} description={libraryCopy.metaDescription} lang="en">
   <main id="main-content" class="work-page">
     <section class="work-intro" aria-labelledby="page-title">
       <div class="work-title-row">
@@ -49,7 +48,7 @@ const intro = `${libraryCopy.descriptionLead}${libraryCopy.description}`;
         </div>
         <p class="work-count"><strong>{String(entries.length).padStart(2, "0")}</strong><span>entries<br />in the source index</span></p>
       </div>
-      <p class="work-description">{intro}</p>
+      <p class="work-description">{libraryCopy.intro}</p>
     </section>
 
     <section class="catalog-section" id="catalog" aria-label="Dynamo library">
