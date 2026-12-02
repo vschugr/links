@@ -2,6 +2,8 @@ dynamo-library/node_modules/
 dynamo-library/dist/
 dynamo-library/.astro/
 dynamo-library/.npm-cache/
+dynamo-library/public/assets/
+dynamo-library/public/style.css
 
 # Keep the user's original Notion exports local and out of Git.
 /article1.zip

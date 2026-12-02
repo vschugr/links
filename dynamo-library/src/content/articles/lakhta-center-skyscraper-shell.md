@@ -50,14 +50,14 @@ attachments:
 ---
 
 <figure class="article-cover">
-  <img src="../../media/lakhta/cover.jpg" alt="Wireframe surface model of the Lakhta Center shell" />
+  <img src="../../../media/lakhta/cover.jpg" alt="Wireframe surface model of the Lakhta Center shell" />
 </figure>
 
 ### Script:
 
 <div class="download-callout">
   <span class="download-kicker">Dynamo script attachment</span>
-  <a href="../../media/lakhta/Lakhta_001.rar" download>
+  <a href="../../../media/lakhta/Lakhta_001.rar" download>
     <span class="download-name">Lakhta_001.rar</span>
     <span class="download-meta">RAR · 43 KB</span>
   </a>
@@ -76,8 +76,8 @@ attachments:
 ### И немного гифок
 
 <div class="media-gallery">
-  <figure><img src="../../media/lakhta/lacht2.gif" alt="Анимация 1 из исходной статьи" loading="lazy" /></figure>
-  <figure><img src="../../media/lakhta/lach.gif" alt="Анимация 2 из исходной статьи" loading="lazy" /></figure>
-  <figure><img src="../../media/lakhta/lak-4.gif" alt="Анимация 3 из исходной статьи" loading="lazy" /></figure>
-  <figure><img src="../../media/lakhta/lach3.gif" alt="Анимация 4 из исходной статьи" loading="lazy" /></figure>
+  <figure><img src="../../../media/lakhta/lacht2.gif" alt="Анимация 1 из исходной статьи" loading="lazy" /></figure>
+  <figure><img src="../../../media/lakhta/lach.gif" alt="Анимация 2 из исходной статьи" loading="lazy" /></figure>
+  <figure><img src="../../../media/lakhta/lak-4.gif" alt="Анимация 3 из исходной статьи" loading="lazy" /></figure>
+  <figure><img src="../../../media/lakhta/lach3.gif" alt="Анимация 4 из исходной статьи" loading="lazy" /></figure>
 </div>

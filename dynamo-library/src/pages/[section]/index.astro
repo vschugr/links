@@ -1,0 +1,12 @@
+---
+import PortfolioPage from "../../components/PortfolioPage.astro";
+
+export async function getStaticPaths() {
+  return ["profile", "hytte", "impressum"].map((section) => ({ params: { section } }));
+}
+
+const section = Astro.params.section;
+if (!section) throw new Error("Missing portfolio section");
+---
+
+<PortfolioPage file={`${section}/index.html`} />

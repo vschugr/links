@@ -28,7 +28,7 @@ const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site) : undefin
     <a class="skip-link" href="#main-content">Skip to content</a>
     <div class="site-frame">
       <header class="site-header">
-        <a class="brand" href={base} aria-label="Dynamo Field Archive home">
+        <a class="brand" href={`${base}dynamo/`} aria-label="Dynamo Field Archive home">
           <img src={`${base}media/library/Scryptonites3.jpg`} alt="" width="40" height="40" />
           <span class="brand-copy">
             <span class="brand-name">Dynamo</span>
@@ -36,13 +36,14 @@ const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site) : undefin
           </span>
         </a>
         <nav class="site-nav" aria-label="Main navigation">
-          <a href={`${base}#catalog`}>Work</a>
+          <a href={base}>Portfolio</a>
+          <a href={`${base}dynamo/#catalog`}>Dynamo</a>
           <a href={libraryCopy.sourceUrl} target="_blank" rel="noreferrer">Original Notion</a>
         </nav>
       </header>
       <slot />
       <footer class="site-footer">
-        <a href={base} class="footer-brand">Dynamo Field Archive</a>
+        <a href={`${base}dynamo/`} class="footer-brand">Dynamo Field Archive</a>
         <span>Collected by Vsevolod Chugreev</span>
         <a href={libraryCopy.sourceUrl} target="_blank" rel="noreferrer">Original Notion library</a>
       </footer>

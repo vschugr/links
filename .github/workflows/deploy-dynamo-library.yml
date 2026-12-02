@@ -1,10 +1,16 @@
-name: Deploy Dynamo Field Archive
+name: Deploy Unified Portfolio and Dynamo Archive
 
 on:
   push:
     branches: [main]
     paths:
       - "dynamo-library/**"
+      - "index.html"
+      - "style.css"
+      - "assets/**"
+      - "profile/**"
+      - "hytte/**"
+      - "impressum/**"
       - ".github/workflows/deploy-dynamo-library.yml"
   workflow_dispatch:
 

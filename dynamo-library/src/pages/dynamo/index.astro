@@ -1,0 +1,180 @@
+---
+import { getCollection } from "astro:content";
+import SiteLayout from "../../layouts/SiteLayout.astro";
+import notionReferences from "../../data/notion-references.json";
+import { libraryCopy } from "../../data/library-copy";
+
+const base = import.meta.env.BASE_URL;
+const articles = await getCollection("articles");
+const entries = [
+  ...articles.map((entry) => ({
+    type: "article" as const,
+    title: entry.data.title,
+    href: `${base}dynamo/articles/${entry.data.slug}/`,
+    category: entry.data.category,
+    categoryValue: entry.data.category.toLocaleLowerCase(),
+    tags: entry.data.tags,
+    date: entry.data.date,
+    dateLabel: entry.data.dateDisplay,
+    description: entry.data.description,
+    search: `${entry.data.title} ${entry.data.description} ${entry.body ?? ""} ${entry.data.tags.join(" ")} ${entry.data.category}`,
+    image: entry.data.attachments.find((attachment) => attachment.kind === "image")?.url,
+  })),
+  ...notionReferences.map((reference) => ({
+    type: "reference" as const,
+    title: reference.title,
+    href: reference.url,
+    category: "",
+    categoryValue: "",
+    tags: reference.tags,
+    date: "",
+    dateLabel: reference.date,
+    description: "",
+    search: `${reference.title} ${reference.date} ${reference.tags.join(" ")}`,
+    image: undefined,
+  })),
+];
+const tags = [...new Set(entries.flatMap((entry) => entry.tags))].sort((a, b) => a.localeCompare(b));
+const categories = [...new Set(entries.map((entry) => entry.category).filter(Boolean))].sort((a, b) => a.localeCompare(b));
+const intro = `${libraryCopy.descriptionLead}${libraryCopy.description}`;
+---
+
+<SiteLayout title={libraryCopy.title} description={intro} lang="en">
+  <main id="main-content" class="work-page">
+    <section class="work-intro" aria-labelledby="page-title">
+      <div class="work-title-row">
+        <div>
+          <p class="work-kicker">Personal archive <span aria-hidden="true">/</span> Dynamo</p>
+          <h1 id="page-title">Work<span class="title-period">.</span></h1>
+        </div>
+        <p class="work-count"><strong>{String(entries.length).padStart(2, "0")}</strong><span>entries<br />in the source index</span></p>
+      </div>
+      <p class="work-description">{intro}</p>
+    </section>
+
+    <section class="catalog-section" id="catalog" aria-label="Dynamo library">
+      <form class="catalog-toolbar" id="library-filters" role="search" aria-label="Search and filter the library">
+        <div class="search-field">
+          <label for="library-search">Search the archive</label>
+          <input id="library-search" name="q" type="search" placeholder="Search materials" autocomplete="off" />
+        </div>
+        <div class="select-field">
+          <label for="tag-filter">Tag</label>
+          <select id="tag-filter" name="tag">
+            <option value="">All tags</option>
+            {tags.map((tag) => <option value={tag.toLocaleLowerCase()}>{tag}</option>)}
+          </select>
+        </div>
+        <div class="select-field">
+          <label for="category-filter">Category</label>
+          <select id="category-filter" name="category">
+            <option value="">All categories</option>
+            {categories.map((category) => <option value={category.toLocaleLowerCase()}>{category}</option>)}
+          </select>
+        </div>
+        <button class="clear-filters" type="reset">Clear</button>
+      </form>
+
+      <div class="results-line">
+        <p id="results-count" role="status" aria-live="polite">Showing {entries.length} entries</p>
+        <a href={libraryCopy.sourceUrl} target="_blank" rel="noreferrer">Original Notion library</a>
+      </div>
+
+      <div class="work-grid" id="notion-links">
+        {entries.map((entry, index) => (
+          <article
+            class:list={["work-card", entry.type === "reference" && "work-card--reference", entry.image && "work-card--image", !entry.image && "work-card--text"]}
+            data-library-card
+            data-type={entry.type}
+            data-search={entry.search}
+            data-category={entry.categoryValue}
+            data-tags={entry.tags.map((tag) => tag.toLocaleLowerCase()).join("|")}
+          >
+            <a class="work-card-link" href={entry.href} target={entry.type === "reference" ? "_blank" : undefined} rel={entry.type === "reference" ? "noreferrer" : undefined}>
+              {entry.image ? (
+                <img
+                  class="work-card-image"
+                  src={`${base}${entry.image}`}
+                  alt={entry.title === "Lakhta Center skyscraper shell" ? "Wireframe surface model of the Lakhta Center shell" : ""}
+                  loading={index === 0 ? "eager" : "lazy"}
+                />
+              ) : (
+                <div class="work-card-placeholder" aria-hidden="true">
+                  <span class="placeholder-label">Notion source</span>
+                  <span class="placeholder-title">{entry.title}</span>
+                  <span class="placeholder-foot">Article content not in export</span>
+                </div>
+              )}
+              <span class="work-card-shade" aria-hidden="true"></span>
+              <div class="work-card-info">
+                <div class="work-card-topline">
+                  <span>{entry.category || (entry.type === "reference" ? "Notion source" : "Dynamo")}</span>
+                  {entry.dateLabel && <time datetime={entry.date || undefined}>{entry.dateLabel}</time>}
+                </div>
+                <h2>{entry.title}</h2>
+                {entry.type === "article" && entry.description && <p class="work-card-description">{entry.description}</p>}
+                {entry.tags.length > 0 && (
+                  <ul class="work-card-tags" aria-label="Tags">
+                    {entry.tags.map((tag) => <li>{tag}</li>)}
+                  </ul>
+                )}
+                <span class="work-card-action">{entry.type === "article" ? "Read article" : "Open in Notion"}</span>
+              </div>
+            </a>
+          </article>
+        ))}
+      </div>
+      <p class="empty-state" id="empty-state" hidden>No entries match those filters. Try clearing one of them.</p>
+      <p class="catalog-footnote">Eight linked pages remain on Notion because their article content was not included in this export.</p>
+    </section>
+  </main>
+
+  <script>
+    const form = document.querySelector<HTMLFormElement>("#library-filters");
+    const search = document.querySelector<HTMLInputElement>("#library-search");
+    const tagFilter = document.querySelector<HTMLSelectElement>("#tag-filter");
+    const categoryFilter = document.querySelector<HTMLSelectElement>("#category-filter");
+    const cards = Array.from(document.querySelectorAll<HTMLElement>("[data-library-card]"));
+    const resultCount = document.querySelector<HTMLElement>("#results-count");
+    const emptyState = document.querySelector<HTMLElement>("#empty-state");
+
+    const normalize = (value: string) =>
+      value.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLocaleLowerCase().trim();
+
+    const updateResults = () => {
+      const query = normalize(search?.value ?? "");
+      const selectedTag = tagFilter?.value ?? "";
+      const selectedCategory = categoryFilter?.value ?? "";
+      let visible = 0;
+
+      for (const card of cards) {
+        const matchesQuery = normalize(card.dataset.search ?? "").includes(query);
+        const cardTags = (card.dataset.tags ?? "").split("|");
+        const matchesTag = !selectedTag || cardTags.includes(selectedTag);
+        const matchesCategory = !selectedCategory || card.dataset.category === selectedCategory;
+        const show = matchesQuery && matchesTag && matchesCategory;
+        card.hidden = !show;
+        if (show) visible += 1;
+      }
+
+      if (resultCount) resultCount.textContent = `Showing ${visible} ${visible === 1 ? "entry" : "entries"}`;
+      if (emptyState) emptyState.hidden = visible !== 0;
+    };
+
+    form?.addEventListener("submit", (event) => {
+      event.preventDefault();
+      updateResults();
+    });
+    form?.addEventListener("input", updateResults);
+    form?.addEventListener("change", updateResults);
+    form?.addEventListener("reset", () => window.setTimeout(updateResults, 0));
+    document.addEventListener("keydown", (event) => {
+      const target = event.target;
+      const isEditing = target instanceof HTMLElement && (target.isContentEditable || ["INPUT", "TEXTAREA", "SELECT"].includes(target.tagName));
+      if (event.key === "/" && !isEditing && !event.metaKey && !event.ctrlKey && !event.altKey) {
+        event.preventDefault();
+        search?.focus();
+      }
+    });
+  </script>
+</SiteLayout>
