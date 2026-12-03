@@ -2,7 +2,7 @@
 import { getCollection } from "astro:content";
 import SiteLayout from "../../layouts/SiteLayout.astro";
 import notionReferences from "../../data/notion-references.json";
-import { libraryCopy } from "../../data/library-copy";
+import { projectCopy } from "../../data/project-copy";
 
 const base = import.meta.env.BASE_URL;
 const articles = await getCollection("articles");
@@ -10,7 +10,7 @@ const entries = [
   ...articles.map((entry) => ({
     type: "article" as const,
     title: entry.data.title,
-    href: `${base}dynamo/articles/${entry.data.slug}/`,
+    href: `${base}projects/articles/${entry.data.slug}/`,
     category: entry.data.category,
     categoryValue: entry.data.category.toLocaleLowerCase(),
     tags: entry.data.tags,
@@ -38,7 +38,7 @@ const tags = [...new Set(entries.flatMap((entry) => entry.tags))].sort((a, b) =>
 const categories = [...new Set(entries.map((entry) => entry.category).filter(Boolean))].sort((a, b) => a.localeCompare(b));
 ---
 
-<SiteLayout title={libraryCopy.title} description={libraryCopy.metaDescription} lang="en">
+<SiteLayout title={projectCopy.title} description={projectCopy.metaDescription} lang="en">
   <main id="main-content" class="work-page">
     <section class="work-intro" aria-labelledby="page-title">
       <div class="work-title-row">
@@ -48,10 +48,10 @@ const categories = [...new Set(entries.map((entry) => entry.category).filter(Boo
         </div>
         <p class="work-count"><strong>{String(entries.length).padStart(2, "0")}</strong><span>entries<br />in the source index</span></p>
       </div>
-      <p class="work-description">{libraryCopy.intro}</p>
+      <p class="work-description">{projectCopy.intro}</p>
     </section>
 
-    <section class="catalog-section" id="catalog" aria-label="Dynamo library">
+    <section class="catalog-section" id="catalog" aria-label="Projects">
       <form class="catalog-toolbar" id="library-filters" role="search" aria-label="Search and filter the library">
         <div class="search-field">
           <label for="library-search">Search the archive</label>
@@ -76,7 +76,7 @@ const categories = [...new Set(entries.map((entry) => entry.category).filter(Boo
 
       <div class="results-line">
         <p id="results-count" role="status" aria-live="polite">Showing {entries.length} entries</p>
-        <a href={libraryCopy.sourceUrl} target="_blank" rel="noreferrer">Original Notion library</a>
+        <a href={projectCopy.sourceUrl} target="_blank" rel="noreferrer">Original Notion library</a>
       </div>
 
       <div class="work-grid" id="notion-links">

@@ -1,28 +1,28 @@
-# Единый статический сайт и библиотека Dynamo
+# Единый статический сайт и Projects
 
-Astro и TypeScript собирают визитку и библиотеку в обычные HTML, CSS и JavaScript-файлы. Сервер, база данных и аккаунты не используются. Статьи хранятся отдельно от компонентов в Markdown-файлах.
+Astro и TypeScript собирают визитку и раздел Projects в обычные HTML, CSS и JavaScript-файлы. Сервер, база данных и аккаунты не используются. Материалы хранятся отдельно от компонентов в Markdown-файлах.
 
 ## Пути сайта
 
 - `/` — главная страница-визитка.
 - `/profile/`, `/hytte/`, `/impressum/` — прежние папки визитки; их адреса сохранены для QR-кодов.
-- `/dynamo/` — каталог материалов.
-- `/dynamo/articles/<slug>/` — отдельная статья.
-- Старый путь `/articles/<slug>/` перенаправляет на новый адрес статьи.
+- `/projects/` — каталог материалов.
+- `/projects/articles/<slug>/` — отдельная статья.
+- Старые пути `/dynamo/`, `/dynamo/articles/<slug>/` и `/articles/<slug>/` перенаправляют на новые адреса.
 
-Редактируйте визитку в корневых `index.html`, `style.css`, `assets/`, `profile/`, `hytte/` и `impressum/`. При сохранении HTML, стилей или изображений `npm run dev` обновляет открытую вкладку. Astro создаёт копии стилей и изображений в `dynamo-library/public/` из корневых исходников.
+Редактируйте визитку в корневых `index.html`, `style.css`, `assets/`, `profile/`, `hytte/` и `impressum/`. При сохранении HTML, стилей или изображений `npm run dev` обновляет открытую вкладку. Astro создаёт копии стилей и изображений в `projects/public/` из корневых исходников.
 
 ## Локальный запуск
 
 Используйте Node.js 24 или совместимую версию не ниже 22.23.4. Основная версия GitHub Actions — Node.js 24.
 
 ```powershell
-cd dynamo-library
+cd projects
 npm install
 npm run dev
 ```
 
-Astro покажет локальный адрес; по умолчанию это `http://127.0.0.1:4321/`. Визитка и библиотека доступны на этом одном локальном хосте. Чтобы собрать сайт и проверить статический результат:
+Astro покажет локальный адрес; по умолчанию это `http://127.0.0.1:4321/`. Визитка и Projects доступны на этом одном локальном хосте. Чтобы собрать сайт и проверить статический результат:
 
 ```powershell
 npm run build
@@ -36,10 +36,10 @@ npm run preview
 1. Создайте `src/content/articles/<slug>.md`.
 2. Добавьте YAML-метаданные в начале файла. Обязательные поля и их форматы описаны в [`METADATA_SCHEMA.md`](./METADATA_SCHEMA.md).
 3. Небольшие изображения, GIF и файлы для скачивания поместите в `public/media/`. В `attachments[].url` укажите путь от `public/`, например `media/example/script.zip`.
-4. В Markdown используйте ссылку от страницы статьи до файла: маршрут `/dynamo/articles/<slug>/` ведёт к `public/media/file.gif` по пути `../../../media/file.gif`.
+4. В Markdown используйте ссылку от страницы статьи до файла: маршрут `/projects/articles/<slug>/` ведёт к `public/media/file.gif` по пути `../../../media/file.gif`.
 5. Запустите `npm run build`. Astro проверяет обязательные поля, типы, даты и slug по схеме в `src/content.config.ts`.
 
-Уникальный `slug` создаёт адрес `/dynamo/articles/<slug>/`. Исходный язык каждой статьи задаёт поле `language` (`en` или `ru`); текст статьи сохраняйте на исходном языке.
+Уникальный `slug` создаёт адрес `/projects/articles/<slug>/`. Исходный язык каждой статьи задаёт поле `language` (`en` или `ru`); текст статьи сохраняйте на исходном языке.
 
 ## Адрес сайта и базовый путь
 
@@ -62,7 +62,7 @@ npm run build
 
 ## GitHub Pages
 
-Workflow [`../.github/workflows/deploy-dynamo-library.yml`](../.github/workflows/deploy-dynamo-library.yml) собирает единый сайт из `dynamo-library/`. Изменения статей и исходников визитки запускают одну сборку и публикацию Pages. Workflow подготовлен, сайт не публиковался, настройки GitHub не менялись.
+Workflow [`../.github/workflows/deploy-projects.yml`](../.github/workflows/deploy-projects.yml) собирает единый сайт из `projects/`. Изменения статей и исходников визитки запускают одну сборку и публикацию Pages. Workflow подготовлен, сайт не публиковался, настройки GitHub не менялись.
 
 Для первой публикации в настройках репозитория GitHub Pages выберите источник **GitHub Actions**. Для собственного домена настройте DNS и переменные `SITE_URL`, `BASE_PATH`; дополнительно настройте `CNAME` согласно требованиям GitHub Pages. Для другого статического хостинга выполните `npm run build` и опубликуйте `dist/`.
 

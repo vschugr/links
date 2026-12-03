@@ -2,9 +2,9 @@
 
 ## Перенесено
 
-- Сайт-визитка и библиотека собраны в один статический сайт. Сохранены адреса визитки `/profile/`, `/hytte/` и `/impressum/` для уже используемых QR-кодов; каталог Dynamo находится на `/dynamo/`.
+- Сайт-визитка и раздел Projects собраны в один статический сайт. Сохранены адреса визитки `/profile/`, `/hytte/` и `/impressum/` для уже используемых QR-кодов. Старые адреса раздела Dynamo перенаправляют на Projects.
 - **2 страницы Notion:** главная страница коллекции и статья `Lakhta Center skyscraper shell`.
-- **1 статья** хранится в `src/content/articles/lakhta-center-skyscraper-shell.md` и имеет адрес `/dynamo/articles/lakhta-center-skyscraper-shell/`. Прежний путь `/articles/lakhta-center-skyscraper-shell/` перенаправляет на новый.
+- **1 статья** хранится в `src/content/articles/lakhta-center-skyscraper-shell.md` и имеет адрес `/projects/articles/lakhta-center-skyscraper-shell/`. Прежний путь `/articles/lakhta-center-skyscraper-shell/` перенаправляет на новый.
 - **9 уникальных вложений** сохранены локально: обложка статьи, три изображения главной страницы, четыре GIF и `Lakhta_001.rar` (42 993 байта). Повторяющиеся копии `1.jpg` имеют одинаковый SHA-256 и используются как один файл.
 - **1 внутренняя ссылка** из каталога Notion обновлена на локальную страницу статьи.
 - Ссылки на YouTube и LinkedIn оставлены как внешние.

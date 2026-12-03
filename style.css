@@ -159,7 +159,7 @@ h1 {
 .arch-intelligence { --icon-bg: #26352e; --icon-color: #a8d7ba; }
 .profile-page { --icon-bg: #222d39; --icon-color: #a6c9ee; }
 .hytte { --icon-bg: #26352e; --icon-color: #a8d7ba; }
-.dynamo { --icon-bg: #332b29; --icon-color: #f0a08d; }
+.projects { --icon-bg: #332b29; --icon-color: #f0a08d; }
 .directory-mark { font-size: .75rem; font-weight: 700; }
 
 @media (hover: hover) {

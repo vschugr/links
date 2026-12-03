@@ -1,7 +1,7 @@
 # Единый статический сайт
 
-Сайт-визитка и библиотека Dynamo публикуются одной статической сборкой Astro. Исходники визитки остаются в корне репозитория, статьи библиотеки — в `dynamo-library/src/content/articles/`.
+Сайт-визитка и раздел Projects публикуются одной статической сборкой Astro из папки `projects/`. Исходники визитки остаются в корне репозитория, материалы проектов — в `projects/src/content/articles/`.
 
-Вступительный абзац каталога Dynamo редактируется в поле `intro` файла [library-copy.ts](./dynamo-library/src/data/library-copy.ts). Поле `metaDescription` задаёт описание страницы для поисковиков. Чтобы видеть правки при сохранении, запустите `npm run dev` из `dynamo-library/` и откройте `/dynamo/` на адресе Astro. Файлы в `dist/` создаются заново при сборке.
+Текст вступления Projects хранится в поле `intro` файла [project-copy.ts](./projects/src/data/project-copy.ts). Поле `metaDescription` задаёт описание страницы для поисковиков. Чтобы видеть правки при сохранении, запустите `npm run dev` из `projects/` и откройте `/projects/` на адресе Astro. Файлы в `dist/` создаются заново при сборке.
 
-Адреса `/profile/`, `/hytte/` и `/impressum/` сохранены без изменений для совместимости с QR-кодами. Библиотека открывается по `/dynamo/`, статьи — по `/dynamo/articles/<slug>/`. Локальный запуск, добавление статей и подготовка GitHub Pages описаны в [`dynamo-library/README.md`](./dynamo-library/README.md).
+Адреса `/profile/`, `/hytte/` и `/impressum/` сохранены без изменений для совместимости с QR-кодами. Раздел Projects открывается по `/projects/`, материалы — по `/projects/articles/<slug>/`. Старые адреса `/dynamo/` перенаправляют на новые. Запуск и публикация описаны в [`projects/README.md`](./projects/README.md).

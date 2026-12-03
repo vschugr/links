@@ -1,6 +1,6 @@
 ---
 import "../styles/global.css";
-import { libraryCopy } from "../data/library-copy";
+import { projectCopy } from "../data/project-copy";
 
 interface Props {
   title: string;
@@ -20,7 +20,7 @@ const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site) : undefin
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#f8f8f6" />
     <meta name="description" content={description} />
-    <title>{title} · Dynamo Field Archive</title>
+    <title>{title} · Projects</title>
     {canonical && <link rel="canonical" href={canonical} />}
     <link rel="icon" href={`${base}media/library/Scryptonites3.jpg`} type="image/jpeg" />
   </head>
@@ -28,24 +28,24 @@ const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site) : undefin
     <a class="skip-link" href="#main-content">Skip to content</a>
     <div class="site-frame">
       <header class="site-header">
-        <a class="brand" href={`${base}dynamo/`} aria-label="Dynamo Field Archive home">
+        <a class="brand" href={`${base}projects/`} aria-label="Projects home">
           <img src={`${base}media/library/Scryptonites3.jpg`} alt="" width="40" height="40" />
           <span class="brand-copy">
-            <span class="brand-name">Dynamo</span>
-            <span class="brand-note">Field archive</span>
+            <span class="brand-name">Projects</span>
+            <span class="brand-note">Project portfolio</span>
           </span>
         </a>
         <nav class="site-nav" aria-label="Main navigation">
           <a href={base}>Portfolio</a>
-          <a href={`${base}dynamo/#catalog`}>Dynamo</a>
-          <a href={libraryCopy.sourceUrl} target="_blank" rel="noreferrer">Original Notion</a>
+          <a href={`${base}projects/#catalog`}>Projects</a>
+          <a href={projectCopy.sourceUrl} target="_blank" rel="noreferrer">Original Notion</a>
         </nav>
       </header>
       <slot />
       <footer class="site-footer">
-        <a href={`${base}dynamo/`} class="footer-brand">Dynamo Field Archive</a>
+        <a href={`${base}projects/`} class="footer-brand">Projects</a>
         <span>Collected by Vsevolod Chugreev</span>
-        <a href={libraryCopy.sourceUrl} target="_blank" rel="noreferrer">Original Notion library</a>
+        <a href={projectCopy.sourceUrl} target="_blank" rel="noreferrer">Source collection</a>
       </footer>
     </div>
   </body>

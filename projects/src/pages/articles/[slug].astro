@@ -11,7 +11,7 @@ export async function getStaticPaths() {
 
 const { entry } = Astro.props;
 const { data } = entry;
-const target = `${import.meta.env.BASE_URL}dynamo/articles/${data.slug}/`;
+const target = `${import.meta.env.BASE_URL}projects/articles/${data.slug}/`;
 ---
 
 <!doctype html>

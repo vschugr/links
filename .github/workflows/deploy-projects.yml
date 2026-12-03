@@ -1,17 +1,17 @@
-name: Deploy Unified Portfolio and Dynamo Archive
+name: Deploy Unified Portfolio and Projects
 
 on:
   push:
     branches: [main]
     paths:
-      - "dynamo-library/**"
+      - "projects/**"
       - "index.html"
       - "style.css"
       - "assets/**"
       - "profile/**"
       - "hytte/**"
       - "impressum/**"
-      - ".github/workflows/deploy-dynamo-library.yml"
+      - ".github/workflows/deploy-projects.yml"
   workflow_dispatch:
 
 permissions:
@@ -33,7 +33,7 @@ jobs:
       - name: Build Astro site
         uses: withastro/action@v5
         with:
-          path: ./dynamo-library
+          path: ./projects
           node-version: 24
 
   deploy:

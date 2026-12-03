@@ -1,7 +1,7 @@
 {
   "files.exclude": {
-    "dynamo-library/dist": true,
-    "dynamo-library/public/assets": true,
-    "dynamo-library/public/style.css": true
+    "projects/dist": true,
+    "projects/public/assets": true,
+    "projects/public/style.css": true
   }
 }

@@ -1,0 +1,24 @@
+---
+import { getCollection } from "astro:content";
+
+export async function getStaticPaths() {
+  const articles = await getCollection("articles");
+  return articles.map((entry) => ({
+    params: { slug: entry.data.slug },
+    props: { title: entry.data.title },
+  }));
+}
+
+const { title } = Astro.props;
+const target = `${import.meta.env.BASE_URL}projects/articles/${Astro.params.slug}/`;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="refresh" content={`0;url=${target}`} />
+    <link rel="canonical" href={new URL(target, Astro.site ?? Astro.url)} />
+    <title>{title}</title>
+  </head>
+  <body><p>This page has moved. <a href={target}>Open {title}</a>.</p></body>
+</html>
